@@ -100,6 +100,42 @@
   });
   updateCount();
 
+  // ---------- 7. Gallery photo viewer ----------
+  var photoModal = document.getElementById("photoModal");
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot-btn"));
+  var bigImg = document.getElementById("photoModalImg");
+  var current = 0;
+
+  function showPhoto(i) {
+    current = (i + shots.length) % shots.length;
+    var btn = shots[current];
+    bigImg.src = btn.getAttribute("data-full");
+    bigImg.alt = btn.querySelector("img").alt;
+    document.getElementById("photoModalCap").textContent = btn.getAttribute("data-caption");
+    document.getElementById("photoModalCount").textContent = (current + 1) + " / " + shots.length;
+  }
+
+  photoModal.addEventListener("show.bs.modal", function (e) {
+    showPhoto(shots.indexOf(e.relatedTarget));
+  });
+  document.getElementById("photoPrev").addEventListener("click", function () { showPhoto(current - 1); });
+  document.getElementById("photoNext").addEventListener("click", function () { showPhoto(current + 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!photoModal.classList.contains("show")) return;
+    if (e.key === "ArrowLeft") showPhoto(current - 1);
+    if (e.key === "ArrowRight") showPhoto(current + 1);
+  });
+
+  var touchX = null;
+  photoModal.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  photoModal.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) showPhoto(current + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
   // ---------- 4. Footer year ----------
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

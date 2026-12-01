@@ -29,6 +29,7 @@
           <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
           <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
           <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
           <li class="nav-item"><a class="nav-link" href="#connect">Connect</a></li>
           <li class="nav-item"><button class="btn btn-sm theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">Dark mode</button></li>
         </ul>
@@ -65,17 +66,7 @@
       <div class="container">
         <h2>About me</h2>
         <div class="grid-about">
-          <div>
           <p class="lead-text">I enjoy problem-solving and figuring out how software and systems work behind the scenes. Computer Science opens many paths, from web development to data and networking, and I want to keep exploring all of them.</p>
-          <div class="spec">
-            <h3>Build sheet</h3>
-            <dl>
-              <div><dt>Now building</dt><dd>This profile site, with Bootstrap 5 and JavaScript</dd></div>
-              <div><dt>Now learning</dt><dd>Web programming and cyber forensics</dd></div>
-              <div><dt>Off-hours kit</dt><dd>Gundam model kits and Hot Wheels</dd></div>
-            </dl>
-          </div>
-          </div>
           <dl class="facts">
             <div><dt>School</dt><dd>Asia Pacific College, School of Computing and Information Technology</dd></div>
             <div><dt>Course</dt><dd>BS Computer Science, Specialized in Cyber Forensics</dd></div>
@@ -151,7 +142,24 @@
         </div>
       </div>
     </section>
-    <section class="section alt" id="connect">
+    <section class="section alt" id="gallery">
+      <div class="container">
+        <h2>Gallery</h2>
+        <p class="section-note">A few frames from outside the code editor. Tap a photo to enlarge it, then use the arrows, your keyboard or a swipe to browse.</p>
+        <div class="gallery">
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/gundammodel.jpg" data-caption="Finished Gundam kit with gold detailing"><img src="images/thumbs/gundammodel.jpg" alt="Gundam model kit with blue, white and gold wings spread, standing on a display stand" width="507" height="900" loading="lazy"></button><figcaption>Finished Gundam kit with gold detailing</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/beach.jpg" data-caption="Low tide at sunset"><img src="images/thumbs/beach.jpg" alt="Beach at low tide with a pale orange sunset, swimmers in the water and boats on the horizon" width="507" height="900" loading="lazy"></button><figcaption>Low tide at sunset</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/school.jpg" data-caption="Class in the computer lab"><img src="images/thumbs/school.jpg" alt="Computer lab with students at desks and an online class projected on the front wall" width="900" height="675" loading="lazy"></button><figcaption>Class in the computer lab</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/gocart.jpg" data-caption="Night laps at the go-kart track"><img src="images/thumbs/gocart.jpg" alt="Go-karts parked under a covered roof at a floodlit track at night, with a marshal holding a yellow flag" width="678" height="900" loading="lazy"></button><figcaption>Night laps at the go-kart track</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/outsideview.jpg" data-caption="Sunset on the street"><img src="images/thumbs/outsideview.jpg" alt="Pink and orange sunset sky over a quiet residential street with parked cars" width="507" height="900" loading="lazy"></button><figcaption>Sunset on the street</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/ball.jpg" data-caption="Pickup game at golden hour"><img src="images/thumbs/ball.jpg" alt="Players on a green outdoor basketball court under a blue sky with clouds" width="507" height="900" loading="lazy"></button><figcaption>Pickup game at golden hour</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/lifeoutside.jpg" data-caption="Skull-face mural behind the bar"><img src="images/thumbs/lifeoutside.jpg" alt="Dimly lit bar with a colorful painted skull-face mural in an arched alcove and shelves of bottles" width="675" height="900" loading="lazy"></button><figcaption>Skull-face mural behind the bar</figcaption></figure>
+          <figure class="shot"><button type="button" class="shot-btn" data-bs-toggle="modal" data-bs-target="#photoModal" data-full="images/driving.jpg" data-caption="Cloudy ride past an overpass"><img src="images/thumbs/driving.jpg" alt="View from a car window of an overpass under a gray sky, with the side mirror in frame" width="507" height="900" loading="lazy"></button><figcaption>Cloudy ride past an overpass</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="connect">
       <div class="container">
         <div class="cta">
           <div>
@@ -176,6 +184,20 @@
       </p>
     </div>
   </footer>
+
+  <div class="modal fade" id="photoModal" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content photo-modal">
+        <button type="button" class="btn-close photo-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="viewer">
+          <button type="button" class="viewer-nav" id="photoPrev" aria-label="Previous photo">&#8249;</button>
+          <img id="photoModalImg" src="" alt="">
+          <button type="button" class="viewer-nav" id="photoNext" aria-label="Next photo">&#8250;</button>
+        </div>
+        <p class="viewer-cap"><span id="photoModalCap"></span><span class="viewer-count" id="photoModalCount"></span></p>
+      </div>
+    </div>
+  </div>
 
   <a class="to-top" id="toTop" href="#home" aria-label="Back to top">↑</a>
 
